@@ -606,7 +606,12 @@ $("uploadForm").addEventListener("submit", async e => {
     closeModals();
     await loadVideos();
     alert("Video uploaded successfully!");
-
+if (error) {
+  console.error("VIDEO LOAD ERROR:", error);
+  $("grid").innerHTML =
+    '<div class="empty">Database Error: ' + error.message + '</div>';
+  return;
+}
   } catch (error) {
     console.error(error);
     $("uploadStatus").textContent =

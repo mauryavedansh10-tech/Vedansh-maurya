@@ -379,7 +379,7 @@ async function loadVideos() {
     .from("video")
     .select("*")
     .eq("is_published", true)
-    .order("created_at", {ascending:false});
+    .order("create_at", {ascending:false});
 
   if (error) {
     console.error(error);
